@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Gestión Educativa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sistema Académico</h1>
+            <div class="user-area">
+                <span id="bienvenida-usuario" style="font-weight: bold; color: #2c3e50; margin-right: 15px;"></span>
+                <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <button onclick="mostrarSeccion('estudiantes')">Estudiantes</button>
+            <button onclick="mostrarSeccion('materias')">Materias</button>
+            <button onclick="mostrarSeccion('matriculas')">Matrículas</button>
+        </nav>
+
+        <main class="content">
+            
+            <section id="sec-estudiantes" class="modulo">
+                <h2>Gestión de Estudiantes</h2>
+                <form id="form-estudiante" class="grid-form">
+                    <input type="hidden" id="est-id">
+                    <input type="text" id="est-nombre" placeholder="Nombre" required>
+                    <input type="text" id="est-apellido" placeholder="Apellido" required>
+                    <input type="text" id="est-cedula" placeholder="Cédula" required>
+                    <div class="input-group">
+                        <label>Fecha Nacimiento:</label>
+                        <input type="date" id="est-fecha" required>
+                    </div>
+                    <input type="text" id="est-ciudad" placeholder="Ciudad" required>
+                    <input type="text" id="est-direccion" placeholder="Dirección" required>
+                    <input type="text" id="est-telefono" placeholder="Teléfono" required>
+                    <input type="email" id="est-email" placeholder="Email" required>
+                    <button type="submit" class="btn-save">Guardar Estudiante</button>
+                </form>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre Completo</th><th>Cédula</th><th>Nacimiento</th>
+                                <th>Ciudad</th><th>Dirección</th><th>Teléfono</th><th>Email</th><th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-estudiantes"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sec-materias" class="modulo" style="display:none;">
+                <h2>Gestión de Materias</h2>
+                <form id="form-materia" class="grid-form">
+                    <input type="hidden" id="mat-id">
+                    <input type="text" id="mat-nombre" placeholder="Nombre Materia" required>
+                    <input type="text" id="mat-codigo" placeholder="Código (Ej: AWG-001)" required>
+                    <input type="number" id="mat-creditos" placeholder="Créditos" required>
+                    <textarea id="mat-desc" placeholder="Descripción"></textarea>
+                    <button type="submit" class="btn-save">Guardar Materia</button>
+                </form>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Materia</th><th>Código</th><th>Créditos</th><th>Descripción</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-materias"></tbody>
+                </table>
+            </section>
+
+            <section id="sec-matriculas" class="modulo" style="display:none;">
+                <h2>Gestión de Matrículas</h2>
+                <form id="form-matricula" class="grid-form">
+                    <input type="hidden" id="mt-id">
+                    <input type="text" id="mt-codigo" placeholder="Código Matrícula" required>
+                    <select id="sel-estudiante" required><option value="">Seleccionar Estudiante</option></select>
+                    <select id="sel-materia" required><option value="">Seleccionar Materia</option></select>
+                    <input type="text" id="mt-desc" placeholder="Descripción (Ej: 3ro de bachillerato)">
+                    <button type="submit" class="btn-save">Registrar Matrícula</button>
+                </form>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th><th>Estudiante</th><th>Materia</th><th>Descripción</th><th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-matriculas"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>
